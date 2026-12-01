@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { trackGaEvent } from "../../lib/ga-events";
 import { business, services, serviceOptions, suburbs } from "../../lib/site-data";
 
 type FormData = {
@@ -102,6 +103,11 @@ export function QuoteSurvey({ initialService = "" }: { initialService?: string }
       const response = await fetch("/api/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error("request failed");
       trackEvent("quote_form_submit", { service: data.service, suburb: data.suburb });
+      try {
+        trackGaEvent("generate_lead", { form_name: "quote" });
+      } catch {
+        // Tracking must not turn a successful quote into the error state.
+      }
       router.push(`/thank-you?service=${encodeURIComponent(serviceName)}&suburb=${encodeURIComponent(data.suburb)}`);
     } catch {
       setStatus("idle");
