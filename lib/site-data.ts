@@ -281,10 +281,10 @@ export const guides: readonly Guide[] = [
     ["If some staff work through the break", "Not every workplace closes completely. If a small team will be in the office between Christmas and New Year, say so when you request a quote. The clean can be planned around the areas they use, and a lighter visit during the break may keep shared spaces presentable until everyone returns."],
     ["Office or corporate cleaning?", "Office cleaning focuses on the day-to-day needs of an individual workplace, such as a professional suite, studio or small-to-medium office. Corporate cleaning can involve larger sites, multiple stakeholder requirements or more formal scopes. Choose the closest quote path so your enquiry starts in the right place."],
   ], faqs: [
-    { question: "FAQ: When is the best time to book a shutdown clean?", answer: "As soon as you know your closing and return dates. Early December gives the most choice of timing, and it leaves room to confirm access with building management before the holidays." },
-    { question: "FAQ: Should the clean happen before or after the break?", answer: "It depends on your priorities. Cleaning straight after closing leaves the office tidy over the break, while cleaning just before the return means the space is fresh when staff arrive. Share your dates and LAP can discuss what suits your workplace." },
-    { question: "FAQ: What should staff do before the office closes?", answer: "Clear desks of papers and personal items, empty the shared fridge and take home anything needed over the break. This makes it easier to clean surfaces and kitchens properly." },
-    { question: "FAQ: Which Gold Coast areas does LAP cover?", answer: "LAP Cleaning Services serves the Gold Coast, Queensland, including business areas such as Southport, Robina, Broadbeach and Varsity Lakes, subject to confirmed availability." },
+    { question: "When is the best time to book a shutdown clean?", answer: "As soon as you know your closing and return dates. Early December gives the most choice of timing, and it leaves room to confirm access with building management before the holidays." },
+    { question: "Should the clean happen before or after the break?", answer: "It depends on your priorities. Cleaning straight after closing leaves the office tidy over the break, while cleaning just before the return means the space is fresh when staff arrive. Share your dates and LAP can discuss what suits your workplace." },
+    { question: "What should staff do before the office closes?", answer: "Clear desks of papers and personal items, empty the shared fridge and take home anything needed over the break. This makes it easier to clean surfaces and kitchens properly." },
+    { question: "Which Gold Coast areas does LAP cover?", answer: "LAP Cleaning Services serves the Gold Coast, Queensland, including business areas such as Southport, Robina, Broadbeach and Varsity Lakes, subject to confirmed availability." },
   ]},
 ];
 
