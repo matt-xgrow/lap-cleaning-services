@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     images: ["/og-brand.jpg"],
   },
   robots: { index: true, follow: true },
+  verification: { google: "wn9HLyf3WtJZm0k6oP5m6E-Mbc3GRzyvBVJDh4Ip8Ps" },
 };
 
 export const viewport: Viewport = {
