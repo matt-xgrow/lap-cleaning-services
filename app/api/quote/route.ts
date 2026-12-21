@@ -1,3 +1,5 @@
+import { readAttributionLeadFields } from "../../../lib/attribution";
+
 type RuntimeEnv = { DB?: D1Database };
 
 async function getRuntimeEnv(): Promise<RuntimeEnv> {
@@ -11,7 +13,7 @@ async function getRuntimeEnv(): Promise<RuntimeEnv> {
   }
 }
 
-type QuotePayload = Partial<Record<"clientId" | "service" | "suburb" | "timing" | "name" | "phone" | "email" | "website" | "pageUrl" | "referrer" | "timestamp" | "utmSource" | "utmMedium" | "utmCampaign" | "utmTerm" | "utmContent", string>>;
+type QuotePayload = Partial<Record<"clientId" | "service" | "suburb" | "timing" | "name" | "phone" | "email" | "website" | "pageUrl" | "referrer" | "timestamp" | "utmSource" | "utmMedium" | "utmCampaign" | "utmTerm" | "utmContent" | "gclid" | "gbraid" | "wbraid" | "fbclid" | "msclkid", string>>;
 
 const createTableSql = `CREATE TABLE IF NOT EXISTS quote_requests_v2 (
   id TEXT PRIMARY KEY NOT NULL,
@@ -29,6 +31,11 @@ const createTableSql = `CREATE TABLE IF NOT EXISTS quote_requests_v2 (
   utm_campaign TEXT DEFAULT '' NOT NULL,
   utm_term TEXT DEFAULT '' NOT NULL,
   utm_content TEXT DEFAULT '' NOT NULL,
+  gclid TEXT DEFAULT '' NOT NULL,
+  gbraid TEXT DEFAULT '' NOT NULL,
+  wbraid TEXT DEFAULT '' NOT NULL,
+  fbclid TEXT DEFAULT '' NOT NULL,
+  msclkid TEXT DEFAULT '' NOT NULL,
   status TEXT DEFAULT 'new' NOT NULL,
   created_at TEXT NOT NULL
 )`;
@@ -55,11 +62,7 @@ export async function POST(request: Request) {
     email: value(payload.email, 160).toLowerCase(),
     pageUrl: value(payload.pageUrl, 600),
     referrer: value(payload.referrer, 600),
-    utmSource: value(payload.utmSource, 180),
-    utmMedium: value(payload.utmMedium, 180),
-    utmCampaign: value(payload.utmCampaign, 180),
-    utmTerm: value(payload.utmTerm, 180),
-    utmContent: value(payload.utmContent, 180),
+    ...readAttributionLeadFields(payload as Record<string, unknown>),
     createdAt: new Date().toISOString(),
   };
 
@@ -70,11 +73,19 @@ export async function POST(request: Request) {
   const database = (await getRuntimeEnv()).DB;
   if (database) {
     await database.batch([database.prepare(createTableSql), database.prepare(createIndexSql)]);
+    for (const column of ["gclid", "gbraid", "wbraid", "fbclid", "msclkid"] as const) {
+      try {
+        await database.prepare(`ALTER TABLE quote_requests_v2 ADD COLUMN ${column} TEXT DEFAULT '' NOT NULL`).run();
+      } catch {
+        // Existing databases already have the column after the first successful alter.
+      }
+    }
     await database.prepare(`INSERT INTO quote_requests_v2 (
       id, client_id, service, suburb, timing, name, phone, email, page_url, referrer,
-      utm_source, utm_medium, utm_campaign, utm_term, utm_content, status, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)`)
-      .bind(crypto.randomUUID(), lead.clientId, lead.service, lead.suburb, lead.timing, lead.name, lead.phone, lead.email, lead.pageUrl, lead.referrer, lead.utmSource, lead.utmMedium, lead.utmCampaign, lead.utmTerm, lead.utmContent, lead.createdAt)
+      utm_source, utm_medium, utm_campaign, utm_term, utm_content,
+      gclid, gbraid, wbraid, fbclid, msclkid, status, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)`)
+      .bind(crypto.randomUUID(), lead.clientId, lead.service, lead.suburb, lead.timing, lead.name, lead.phone, lead.email, lead.pageUrl, lead.referrer, lead.utmSource, lead.utmMedium, lead.utmCampaign, lead.utmTerm, lead.utmContent, lead.gclid, lead.gbraid, lead.wbraid, lead.fbclid, lead.msclkid, lead.createdAt)
       .run();
   }
 

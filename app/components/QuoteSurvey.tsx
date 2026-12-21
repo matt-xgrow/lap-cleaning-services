@@ -2,8 +2,11 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { attributionLeadFields } from "../../lib/attribution";
+import { trackFormStart, trackFormStep } from "../../lib/form-events";
 import { trackGaEvent } from "../../lib/ga-events";
 import { business, services, serviceOptions, suburbs } from "../../lib/site-data";
+import { AttributionHiddenFields } from "./AttributionHiddenFields";
 
 type FormData = {
   service: string;
@@ -40,6 +43,8 @@ export function QuoteSurvey({ initialService = "" }: { initialService?: string }
   const emailRef = useRef<HTMLInputElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const suburbRef = useRef<HTMLInputElement>(null);
+  const previousStep = useRef(step);
+  const formStarted = useRef(false);
 
   const serviceName = useMemo(() => services.find((item) => item.slug === data.service)?.shortName ?? serviceOptions.find((item) => item.slug === data.service)?.name ?? "Cleaning service", [data.service]);
   const progress = ((step + 1) / stepLabels.length) * 100;
@@ -49,10 +54,20 @@ export function QuoteSurvey({ initialService = "" }: { initialService?: string }
     if (step === 3) nameRef.current?.focus();
   }, [step]);
 
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    trackFormStep("quote", step + 1, stepLabels[step] ?? "");
+  }, [step]);
+
   function startForm() {
     if (started) return;
     setStarted(true);
     trackEvent("quote_form_start", { page_url: window.location.href });
+    if (!formStarted.current) {
+      formStarted.current = true;
+      trackFormStart("quote");
+    }
   }
 
   function update<K extends keyof FormData>(key: K, value: FormData[K]) {
@@ -85,18 +100,13 @@ export function QuoteSurvey({ initialService = "" }: { initialService?: string }
 
     setStatus("submitting");
     setError("");
-    const params = new URLSearchParams(window.location.search);
     const payload = {
       ...data,
       clientId: business.clientId,
       pageUrl: window.location.href,
       referrer: document.referrer,
       timestamp: new Date().toISOString(),
-      utmSource: params.get("utm_source") ?? "",
-      utmMedium: params.get("utm_medium") ?? "",
-      utmCampaign: params.get("utm_campaign") ?? "",
-      utmTerm: params.get("utm_term") ?? "",
-      utmContent: params.get("utm_content") ?? "",
+      ...attributionLeadFields(),
     };
 
     try {
@@ -116,7 +126,8 @@ export function QuoteSurvey({ initialService = "" }: { initialService?: string }
   }
 
   return (
-    <form className="quote-survey" onSubmit={submit} onFocus={startForm} noValidate>
+    <form className="quote-survey" onSubmit={submit} onFocus={startForm} onChange={startForm} noValidate>
+      <AttributionHiddenFields />
       <div className="survey-topline">
         <span>Step {step + 1} of {stepLabels.length}</span><span>{stepLabels[step]}</span>
       </div>

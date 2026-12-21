@@ -1,7 +1,10 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, TouchEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { attributionLeadFields } from "../../lib/attribution";
 import { applicationStepForField, applicationSteps, parseCleanerApplication, validateApplicationStep, type ApplicationField } from "../../lib/cleaner-application";
+import { trackFormStart, trackFormStep } from "../../lib/form-events";
+import { AttributionHiddenFields } from "./AttributionHiddenFields";
 
 type FormData = {
   name: string;
@@ -26,6 +29,8 @@ export function CleanerApplicationForm() {
   const [panelHeight, setPanelHeight] = useState<number>();
   const successRef = useRef<HTMLDivElement>(null);
   const previousStep = useRef(0);
+  const formStarted = useRef(false);
+  const trackedStep = useRef(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const panelRefs = useRef<Array<HTMLDivElement | null>>([]);
   const headingRefs = useRef<Array<HTMLHeadingElement | null>>([]);
@@ -63,7 +68,20 @@ export function CleanerApplicationForm() {
     else headingRefs.current[step]?.focus({ preventScroll: true });
   }, [step, status, errorField]);
 
+  useEffect(() => {
+    if (trackedStep.current === step) return;
+    trackedStep.current = step;
+    trackFormStep("work_with_us", step + 1, applicationSteps[step]?.title ?? "");
+  }, [step]);
+
+  function startForm() {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    trackFormStart("work_with_us");
+  }
+
   function update<K extends keyof FormData>(key: K, value: FormData[K]) {
+    startForm();
     setData((current) => ({ ...current, [key]: value }));
     if (errorField === key) {
       setError("");
@@ -114,7 +132,7 @@ export function CleanerApplicationForm() {
       const response = await fetch("/api/work-with-us", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, ...attributionLeadFields() }),
       });
       const body = await response.json().catch(() => null) as { error?: string; field?: ApplicationField } | null;
       if (!response.ok) {
@@ -182,7 +200,8 @@ export function CleanerApplicationForm() {
   const current = applicationSteps[step];
 
   return (
-    <form className="application-form" onSubmit={submit} onKeyDown={onKeyDown} noValidate>
+    <form className="application-form" onSubmit={submit} onKeyDown={onKeyDown} onFocus={startForm} onChange={startForm} noValidate>
+      <AttributionHiddenFields />
       <div className="application-progress">
         <p className="application-step-count" aria-live="polite">Step {step + 1} of {applicationSteps.length}<span>{current.title}</span></p>
         <div className="application-dots" aria-hidden="true">
