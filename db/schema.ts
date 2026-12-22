@@ -27,6 +27,11 @@ export const quoteRequestsV2 = sqliteTable("quote_requests_v2", {
   utmCampaign: text("utm_campaign").notNull().default(""),
   utmTerm: text("utm_term").notNull().default(""),
   utmContent: text("utm_content").notNull().default(""),
+  gclid: text("gclid").notNull().default(""),
+  gbraid: text("gbraid").notNull().default(""),
+  wbraid: text("wbraid").notNull().default(""),
+  fbclid: text("fbclid").notNull().default(""),
+  msclkid: text("msclkid").notNull().default(""),
   status: text("status").notNull().default("new"),
   createdAt: text("created_at").notNull(),
 });

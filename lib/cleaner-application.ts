@@ -102,8 +102,13 @@ export function parseCleanerApplication(input: unknown): ApplicationParseResult 
   };
 }
 
-export function applicationMessage(application: CleanerApplication) {
+export function applicationMessage(application: CleanerApplication, attribution?: Record<string, string>) {
   const subject = `New cleaner application - ${singleLine(application.name, 80)}`;
+  const attributionLines = attribution
+    ? Object.entries(attribution)
+      .filter(([, value]) => value)
+      .map(([key, value]) => `${key}: ${value}`)
+    : [];
   const text = [
     "New cleaner application for LAP Cleaning Services",
     "",
@@ -118,6 +123,7 @@ export function applicationMessage(application: CleanerApplication) {
     "",
     "Experience:",
     application.experience,
+    ...(attributionLines.length ? ["", "Attribution:", ...attributionLines] : []),
     "",
     "Sent from the Work with us form on the LAP Cleaning Services website.",
   ].join("\n");

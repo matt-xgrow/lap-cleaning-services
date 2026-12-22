@@ -19,8 +19,8 @@ export function readWorkWithUsEmailConfig(env: NodeJS.ProcessEnv = process.env):
   return { to, from, apiKey };
 }
 
-export async function sendCleanerApplicationEmail(config: WorkWithUsEmailConfig, application: CleanerApplication, fetchImpl: typeof fetch = fetch) {
-  const message = applicationMessage(application);
+export async function sendCleanerApplicationEmail(config: WorkWithUsEmailConfig, application: CleanerApplication, fetchImpl: typeof fetch = fetch, attribution?: Record<string, string>) {
+  const message = applicationMessage(application, attribution);
   const response = await fetchImpl("https://api.resend.com/emails", {
     method: "POST",
     headers: {

@@ -1,3 +1,4 @@
+import { readAttributionLeadFields } from "../../../lib/attribution";
 import { parseCleanerApplication } from "../../../lib/cleaner-application";
 import { readWorkWithUsEmailConfig, sendCleanerApplicationEmail } from "../../../lib/work-with-us-email";
 
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendCleanerApplicationEmail(config, parsed.application);
+    await sendCleanerApplicationEmail(config, parsed.application, fetch, readAttributionLeadFields(record));
   } catch (error) {
     console.error("Work with us email delivery failed", error instanceof Error ? error.message : "unknown error");
     return Response.json({ error: "We could not send your application. Please try again in a moment." }, { status: 502 });
