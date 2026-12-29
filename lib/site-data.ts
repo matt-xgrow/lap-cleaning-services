@@ -241,6 +241,7 @@ export type Guide = {
   updated: string;
   sections: readonly (readonly [string, string])[];
   faqs?: readonly GuideFaq[];
+  rich?: boolean;
 };
 
 export const guides: readonly Guide[] = [
@@ -286,6 +287,39 @@ export const guides: readonly Guide[] = [
     { question: "What should staff do before the office closes?", answer: "Clear desks of papers and personal items, empty the shared fridge and take home anything needed over the break. This makes it easier to clean surfaces and kitchens properly." },
     { question: "Which Gold Coast areas does LAP cover?", answer: "LAP Cleaning Services serves the Gold Coast, Queensland, including business areas such as Southport, Robina, Broadbeach and Varsity Lakes, subject to confirmed availability." },
   ]},
+  {
+    "slug": "commercial-office-cleaning-scope-gold-coast",
+    "title": "Commercial & Office Cleaning on the Gold Coast: Weekly Scope Guide",
+    "description": "Setting up business cleaning on the Gold Coast? Use this practical checklist to define daily, weekly and monthly office cleaning tasks clearly.",
+    "intro": "A clean workplace supports staff wellbeing, impresses visiting clients and keeps shared kitchens and bathrooms hygienic. When Gold Coast businesses feel disappointed with an office cleaner, the issue is usually an unclear scope rather than effort.",
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "sections": [
+      [
+        "What to Include in Every Routine Office Clean",
+        "Define high-touch and shared areas explicitly so nothing is missed:\n\n- **Reception and meeting rooms:** Wipe tables, glass doors, light switches and presentation areas; empty bins and vacuum or mop floors.\n- **Workstations:** Dust clear desk areas, sanitise shared touchpoints and empty general and recycling bins.\n- **Kitchens and breakrooms:** Clean benchtops, sinks, microwave interiors, fridge handles and cupboard fronts; restock paper towel and dish soap.\n- **Bathrooms:** Disinfect toilets, basins, mirrors, dispensers and floors, and replenish consumables."
+      ],
+      [
+        "Monthly and Quarterly Add-Ons",
+        "Some tasks do not need weekly attention but make a big visual difference when scheduled periodically:\n\n- Interior window and glass-partition detailing\n- Skirting boards, air-conditioning vents and high dusting\n- Deep carpet steam cleaning and hard-floor machine scrubbing\n\nTo compare service options and pricing, read our [Gold Coast cleaning cost guide](/guides/cleaning-services-gold-coast-cost-guide), check [how to choose a reliable cleaner](/guides/how-to-choose-cleaner-gold-coast), or browse [LAP Services](/services)."
+      ]
+    ],
+    "faqs": [
+      {
+        "question": "How often does a small Gold Coast office need professional cleaning?",
+        "answer": "Offices with 5 to 15 staff typically schedule cleaning once or twice per week, while client-facing clinics and larger teams often need 3 to 5 visits per week."
+      },
+      {
+        "question": "Can office cleaning be done after hours?",
+        "answer": "Yes. After-hours or early-morning visits keep noise and disruption away from staff and visiting clients."
+      },
+      {
+        "question": "Should we supply cleaning products or does the cleaning team bring them?",
+        "answer": "Most commercial cleaning teams supply their own equipment and chemicals, while businesses usually provide bathroom consumables such as hand soap and paper towels unless bundled into the agreement."
+      }
+    ],
+    "rich": true
+  },
 ];
 
 export function getService(slug: string) { return services.find((service) => service.slug === slug); }

@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "../../components/Breadcrumbs";
@@ -94,7 +95,7 @@ export default async function GuidePage({ params }: Props) {
                 <section key={heading} id={guideSectionId(heading)}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <h2>{heading}</h2>
-                  <p>{copy}</p>
+                  {guide.rich ? <RichCopy text={copy} /> : <p>{copy}</p>}
                 </section>
               ))}
               {faqs.length ? (
@@ -123,4 +124,28 @@ export default async function GuidePage({ params }: Props) {
       <MobileActionBar />
     </>
   );
+}
+
+function RichInline({ text }: { text: string }) {
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g)) {
+    const index = match.index ?? 0;
+    if (index > cursor) nodes.push(<Fragment key={"t" + index}>{text.slice(cursor, index)}</Fragment>);
+    if (match[1] !== undefined) nodes.push(<a key={index} href={match[2]} style={{ textDecoration: "underline" }}>{match[1]}</a>);
+    else nodes.push(<strong key={index}>{match[3]}</strong>);
+    cursor = index + match[0].length;
+  }
+  if (cursor < text.length) nodes.push(<Fragment key="end">{text.slice(cursor)}</Fragment>);
+  return <>{nodes}</>;
+}
+
+function RichCopy({ text }: { text: string }) {
+  return <>{text.split("\n\n").map((block, index) => {
+    const lines = block.split("\n");
+    if (lines.every((line) => line.startsWith("- "))) {
+      return <ul key={index} style={{ listStyle: "disc", paddingLeft: "1.4em", marginBottom: "1em" }}>{lines.map((line, i) => <li key={i}><RichInline text={line.slice(2)} /></li>)}</ul>;
+    }
+    return <p key={index}><RichInline text={block} /></p>;
+  })}</>;
 }
