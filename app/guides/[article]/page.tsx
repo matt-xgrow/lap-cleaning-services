@@ -32,18 +32,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const guide = guides.find((item) => item.slug === resolvedParams.article);
   if (!guide) return {};
+  const seoTitle = guide.slug === "commercial-office-cleaning-scope-gold-coast" ? "Office Cleaning Gold Coast: Weekly Scope Guide | LAP" : undefined;
   return {
-    title: guide.title,
+    title: seoTitle ? { absolute: seoTitle } : guide.title,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
     openGraph: {
-      title: guide.title,
+      title: seoTitle ?? guide.title,
       description: guide.description,
       url: `/guides/${guide.slug}`,
       type: "article",
       images: [{ url: "/images/lap-cleaner-gold-coast-home.jpg", width: 960, height: 1200, alt: "LAP Cleaning Services Gold Coast guide" }],
     },
-    twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: ["/images/lap-cleaner-gold-coast-home.jpg"] },
+    twitter: { card: "summary_large_image", title: seoTitle ?? guide.title, description: guide.description, images: ["/images/lap-cleaner-gold-coast-home.jpg"] },
   };
 }
 
