@@ -15,7 +15,7 @@ export const locationLocalContent: Record<string, LocationLocalContent> = {
     blocks: [
       ["Apartment towers close to the beach", "Many Broadbeach homes are apartments in mid-rise and high-rise buildings a short walk from the sand. Salt spray, sand tracked in from the beach and balcony glass are common issues in these buildings. When you ask for a quote, mention the floor, whether the building has a lift booking system, where visitors can park and any rules from building management about contractors, because these details decide how the clean is planned."],
       ["Offices, retail and event venues", "Broadbeach is also a business and events precinct, with Pacific Fair, the convention and exhibition centre and many offices, cafes and shops nearby. Office and corporate cleans here often need to fit around trading hours, so let us know the access window, the areas to cover such as reception, meeting rooms, kitchens and amenities, and whether the clean is a one-off or regular."],
-      ["Short stays and holiday apartments", "Broadbeach has a large supply of holiday apartments, and turnovers often run on tight changeover windows. Hosts can share checkout and check-in times, key or lockbox arrangements and the presentation they expect between guests. There is a dedicated page for Airbnb cleaning in Broadbeach and Broadbeach Waters, linked below. For a bond clean in Broadbeach, include the lease end date and any checklist from the agent, and say whether the apartment is already empty."],
+      ["Short stays and holiday apartments", "Broadbeach has a large supply of holiday apartments, and turnovers often run on tight changeover windows. Hosts can share checkout and check-in times, key or lockbox arrangements and the presentation they expect between guests. There is a dedicated page for Airbnb cleaning in Broadbeach and Broadbeach Waters, linked above. For a bond clean in Broadbeach, include the lease end date and any checklist from the agent, and say whether the apartment is already empty."],
     ],
     faqs: [
       { question: "Can you clean a Broadbeach apartment while I am at work?", answer: "Yes, if access can be arranged, for example with a key, a lockbox or through building reception. Tell us how the cleaner can get in and any lift or parking rules for the building when you request the quote." },
@@ -146,7 +146,6 @@ export const locationLocalContent: Record<string, LocationLocalContent> = {
     faqs: [
       { question: "Do you clean acreage properties around Mudgeeraba?", answer: "Yes. LAP accepts cleaning enquiries for larger properties around Mudgeeraba. Share driveway access, the size of the home and whether outdoor areas should be included." },
       { question: "Can you clean older homes in Mudgeeraba Village?", answer: "Yes. LAP accepts home and bond cleaning enquiries in Mudgeeraba, including older homes. Mention floor types and any areas that need special care." },
-      { question: "Do you provide Airbnb cleaning in Mudgeeraba?", answer: "Yes. LAP accepts Airbnb cleaning enquiries for short-stay properties in Mudgeeraba. Share changeover times, access details and the presentation your listing needs." },
     ],
   },
   "palm-beach": {
@@ -155,12 +154,11 @@ export const locationLocalContent: Record<string, LocationLocalContent> = {
     blocks: [
       ["Between two creeks and the ocean", "Palm Beach is bounded by Tallebudgera Creek to the north, the Coral Sea to the east, Currumbin Creek to the south and the Pacific Motorway to the west. Homes near the beach and creeks often deal with sand, salt air and outdoor living areas. If balconies, decks or glass need attention, list them in your request."],
       ["Creek-front homes and units", "Creek-front homes on both the Tallebudgera and Currumbin sides often have outdoor entertaining areas and water views. Describe the layout, any stairs and whether there is gate or side access, plus any outdoor furniture that should be wiped down."],
-      ["Holiday homes and short stays", "Palm Beach has holiday homes, units and short-stay properties. Holiday turnovers go more smoothly when the host notes changeover times, how keys are handed over and whether linen is part of the job; the Airbnb section further down this page goes into more detail. Palm Beach also has older beach houses, newer homes and unit blocks. Layouts vary, so share the number of bedrooms and bathrooms, stairs and any outdoor areas, and tenants moving out should add the inspection date and the agent's checklist."],
+      ["Holiday homes and short stays", "Palm Beach has holiday homes, units and short-stay properties. Holiday turnovers go more smoothly when the host notes changeover times, how keys are handed over and whether linen is part of the job; the Airbnb section above goes into more detail. Palm Beach also has older beach houses, newer homes and unit blocks. Layouts vary, so share the number of bedrooms and bathrooms, stairs and any outdoor areas, and tenants moving out should add the inspection date and the agent's checklist."],
     ],
     faqs: [
       { question: "Do you clean creek-front homes in Palm Beach?", answer: "Yes. Homes along Tallebudgera Creek and Currumbin Creek are within the area LAP covers. Let us know about decks, stairs and outdoor areas when you ask for a price." },
       { question: "Can you do bond cleaning in Palm Beach?", answer: "Yes. Bond cleaning is one of the services LAP offers in Palm Beach. Include the move-out date and any checklist from your agent or owner." },
-      { question: "Do you provide Airbnb cleaning in Palm Beach?", answer: "Yes. Short-stay hosts in Palm Beach can book turnover cleans with LAP. Include changeover times, how the cleaner gets the keys and the standard your listing needs." },
     ],
   },
   "varsity-lakes": {
