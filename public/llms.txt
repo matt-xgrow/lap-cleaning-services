@@ -10,6 +10,19 @@ LAP Cleaning Services is a local cleaning business serving the Gold Coast, Queen
 - Corporate cleaning for Gold Coast workplaces
 - Airbnb cleaning for Gold Coast short-stay properties
 
+## Airbnb cleaning by suburb
+
+- /airbnb-cleaning-burleigh-heads — Airbnb cleaning for short-stay hosts in Burleigh Heads, Gold Coast.
+- /airbnb-cleaning-broadbeach — Airbnb cleaning for short-stay hosts in Broadbeach, Gold Coast.
+- /airbnb-cleaning-surfers-paradise — Airbnb cleaning for short-stay hosts in Surfers Paradise, Gold Coast.
+- /airbnb-cleaning-southport — Airbnb cleaning for short-stay hosts in Southport, Gold Coast.
+- /airbnb-cleaning-robina — Airbnb cleaning for short-stay hosts in Robina, Gold Coast.
+- /locations/mermaid-beach — Airbnb cleaning for short-stay hosts in Mermaid Beach, Gold Coast.
+- /locations/mudgeeraba — Airbnb cleaning for short-stay hosts in Mudgeeraba, Gold Coast.
+- /locations/palm-beach — Airbnb cleaning for short-stay hosts in Palm Beach, Gold Coast.
+- /locations/varsity-lakes — Airbnb cleaning for short-stay hosts in Varsity Lakes, Gold Coast.
+- /locations/hope-island — Airbnb cleaning for short-stay hosts in Hope Island, Gold Coast.
+
 ## Service area
 
 Gold Coast only. Location pages cover Southport, Surfers Paradise, Broadbeach, Mermaid Beach, Burleigh Heads, Palm Beach, Robina, Varsity Lakes, Mudgeeraba, Hope Island, Coomera and Upper Coomera.
@@ -23,6 +36,12 @@ Gold Coast only. Location pages cover Southport, Surfers Paradise, Broadbeach, M
 - /contact — Quote form, contact details when verified, service area map and availability information
 - /faq — Site-wide cleaning questions
 - /guides — Practical cleaning guides
+- /guides/cleaning-services-gold-coast-cost-guide
+- /guides/how-to-choose-cleaner-gold-coast
+- /guides/bond-cleaning-preparation-checklist
+- /guides/airbnb-cleaning-turnover-guide-gold-coast
+- /guides/office-cleaning-christmas-shutdown-gold-coast
+- /guides/commercial-office-cleaning-scope-gold-coast
 
 ## Quote process
 
@@ -34,4 +53,4 @@ The quote survey asks for service, Gold Coast suburb, preferred timing, name and
 - Primary and only service region: Gold Coast, Queensland
 - Five services: home, office, bond, corporate and Airbnb cleaning
 - The website uses photography supplied for LAP
-- No phone number, email, review rating, review count, ABN, licence number, insurance claim, opening hours, years in business, response-time promise or guarantee is published unless an official value is configured.
+- Phone: 0494 758 163. No street address, email, ABN, licence number, opening hours or price is published on this site.

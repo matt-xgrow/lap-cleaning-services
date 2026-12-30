@@ -211,6 +211,7 @@ export const priorityCombos = [
   ["airbnb-cleaning", "broadbeach"], ["office-cleaning", "broadbeach"],
   ["home-cleaning", "burleigh-heads"], ["airbnb-cleaning", "burleigh-heads"],
   ["office-cleaning", "robina"], ["corporate-cleaning", "robina"], ["bond-cleaning", "robina"],
+  ["airbnb-cleaning", "southport"], ["airbnb-cleaning", "robina"],
 ] as const;
 
 export const comboPages = priorityCombos.map(([serviceBase, suburbSlug]) => ({
