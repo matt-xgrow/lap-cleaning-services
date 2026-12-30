@@ -8,6 +8,7 @@ import { ReviewCards } from "./components/ReviewCards";
 import { ServiceCards } from "./components/ServiceCards";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { AirbnbSuburbLinks } from "./components/AirbnbSuburbLinks";
 import { business, globalFaqs, SITE_URL, suburbs } from "../lib/site-data";
 import { businessSchema, faqSchema, schemaGraph } from "../lib/schema";
 
@@ -110,6 +111,8 @@ export default function Home() {
             <Link className="text-link" href="/locations">View all areas <span aria-hidden="true">→</span></Link>
           </div>
         </section>
+
+        <AirbnbSuburbLinks />
 
         <FaqBlock items={globalFaqs.slice(0, 6)} title="Common cleaning questions." />
 

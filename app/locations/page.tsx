@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "../components/SafeLink";
+import { AirbnbSuburbLinks } from "../components/AirbnbSuburbLinks";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { MobileActionBar } from "../components/MobileActionBar";
@@ -17,6 +18,7 @@ export default function LocationsPage() {
     <header className="directory-hero content-shell"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Service areas" }]} /><span className="section-kicker">Gold Coast only</span><h1>Cleaning services across the Gold Coast.</h1><p><strong>LAP Cleaning Services serves the Gold Coast, Queensland.</strong> Choose a suburb to view local property context, cleaning options and a direct quote path.</p><Link className="button button-primary" href="/#quote">Check my suburb</Link></header>
     <section className="location-directory content-shell" aria-label="Gold Coast suburb pages">{suburbs.map((suburb, index) => <Link href={`/locations/${suburb.slug}`} key={suburb.slug}><span>0{index + 1}</span><div><h2>{suburb.name}</h2><p>{suburb.region}</p></div><b aria-hidden="true">↗</b></Link>)}</section>
     <section className="answer-panel content-shell"><span className="section-kicker">Your suburb is not listed?</span><h2>Still on the Gold Coast? Send the suburb in your quote request.</h2><p>The directory focuses on major suburbs for useful local information. It is not presented as the complete coverage list. LAP can confirm availability for the exact Gold Coast address after receiving your enquiry.</p></section>
+    <AirbnbSuburbLinks />
     <PageCta title="Find the right cleaning service for your suburb." />
   </main><SiteFooter /><MobileActionBar /></>;
 }

@@ -7,7 +7,9 @@ import { MobileActionBar } from "../../components/MobileActionBar";
 import { PageCta } from "../../components/PageCta";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
+import Link from "../../components/SafeLink";
 import { business, guides, SITE_URL } from "../../../lib/site-data";
+import { airbnbSuburbLinks } from "../../../lib/airbnb-content";
 import { breadcrumbSchema, businessSchema, faqSchema, schemaGraph } from "../../../lib/schema";
 
 const guideMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as const;
@@ -116,6 +118,15 @@ export default async function GuidePage({ params }: Props) {
                 <h2>The useful next step</h2>
                 <p>A guide can help you prepare, but the quote still needs the real service, Gold Coast suburb, property and timing. Use LAP’s short survey when you are ready to share those details.</p>
               </section>
+              {guide.slug === "airbnb-cleaning-turnover-guide-gold-coast" && (
+                <section id="airbnb-cleaning-by-suburb">
+                  <h2>Airbnb cleaning by suburb</h2>
+                  <p>See <Link href="/services/airbnb-cleaning-gold-coast" style={{ textDecoration: "underline" }}>Airbnb cleaners on the Gold Coast</Link> or choose a suburb:</p>
+                  <ul style={{ listStyle: "disc", paddingLeft: "1.4em", marginBottom: "1em" }}>
+                    {airbnbSuburbLinks.map((link) => <li key={link.href}><Link href={link.href} style={{ textDecoration: "underline" }}>{link.label}</Link></li>)}
+                  </ul>
+                </section>
+              )}
             </div>
           </div>
         </article>
