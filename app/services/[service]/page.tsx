@@ -65,6 +65,7 @@ export default async function ServicePage({ params }: Props) {
   const resolvedParams = await params;
   const service = services.find((item) => item.slug === resolvedParams.service) ?? optionAsService(resolvedParams.service);
   if (!service) notFound();
+  const serviceLabel = service.slug === "airbnb-cleaning-gold-coast" ? service.shortName : service.shortName.toLowerCase();
   const schema = schemaGraph(businessSchema(), serviceSchema(service), faqSchema(service.faq), breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.shortName, path: `/services/${service.slug}` }]));
 
   return <>
@@ -81,7 +82,7 @@ export default async function ServicePage({ params }: Props) {
           <QuoteSurvey />
         </div>
         <aside className="service-first-info">
-          <figure className="service-first-image"><Image src={serviceImages[service.slug]} alt={`LAP Cleaning Services ${service.shortName.toLowerCase()} on the Gold Coast`} fill priority sizes="(max-width: 900px) 100vw, 42vw" /></figure>
+          <figure className="service-first-image"><Image src={serviceImages[service.slug]} alt={`LAP Cleaning Services ${serviceLabel} on the Gold Coast`} fill priority sizes="(max-width: 900px) 100vw, 42vw" /></figure>
           <span className="section-kicker">A clear starting point</span><h2>{service.shortName} for your property.</h2><p>{service.whoItsFor}</p>
           <ul className="service-brief-list">{service.scope.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
         </aside>
@@ -94,9 +95,9 @@ export default async function ServicePage({ params }: Props) {
         <article><span className="section-kicker">02</span><h3>How it works</h3><p>{service.approach[0]} {service.approach[1]}</p></article>
         <article><span className="section-kicker">03</span><h3>Gold Coast coverage</h3><p>LAP Cleaning Services serves the Gold Coast, Queensland only.</p></article>
       </div></section>
-      <section className="service-area-copy content-shell" aria-labelledby="service-areas-title"><div><span className="section-kicker">Local service area</span><h2 id="service-areas-title">Request {service.shortName.toLowerCase()} across the Gold Coast.</h2><p>Choose a suburb for local property context and a direct quote path.</p></div><div className="area-chip-grid">{suburbs.map((suburb) => <Link key={suburb.slug} href={`/locations/${suburb.slug}`}>{suburb.name}</Link>)}</div></section>
+      <section className="service-area-copy content-shell" aria-labelledby="service-areas-title"><div><span className="section-kicker">Local service area</span><h2 id="service-areas-title">Request {serviceLabel} across the Gold Coast.</h2><p>Choose a suburb for local property context and a direct quote path.</p></div><div className="area-chip-grid">{suburbs.map((suburb) => <Link key={suburb.slug} href={`/locations/${suburb.slug}`}>{suburb.name}</Link>)}</div></section>
       {service.slug === "airbnb-cleaning-gold-coast" && <AirbnbSuburbLinks />}
-      <PageCta title={`Ready to arrange ${service.shortName.toLowerCase()}?`} />
+      <PageCta title={`Ready to arrange ${serviceLabel}?`} />
     </main><SiteFooter /><MobileActionBar quoteHref="#service-quote" />
   </>;
 }

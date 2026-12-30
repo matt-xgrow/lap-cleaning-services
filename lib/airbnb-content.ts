@@ -40,7 +40,7 @@ function singleSuburbPage(suburb: string, title: string, description: string): A
 export const airbnbOverrides: Record<string, AirbnbPageOverride> = {
   "airbnb-cleaning-burleigh-heads": {
     title: "Airbnb Cleaners Burleigh Heads & Burleigh Waters | LAP",
-    description: "Airbnb cleaners for short-stay hosts in Burleigh Heads and Burleigh Waters. Turnover cleaning planned around guest changeovers, access and presentation. Get a quote.",
+    description: "Airbnb cleaners for short-stay hosts in Burleigh Heads and Burleigh Waters. Turnover cleaning planned around guest changeovers and access.",
     h1: "Airbnb cleaning in Burleigh Heads and Burleigh Waters",
     intro: "LAP Cleaning Services provides Airbnb cleaning for short-stay hosts in Burleigh Heads and nearby Burleigh Waters, on the Gold Coast. Each turnover is planned around your guest changeover window, building access and the presentation your listing needs. Request a quote with the suburb, timing and your contact details.",
     answerHeading: "Is Airbnb cleaning available in Burleigh Heads and Burleigh Waters?",
@@ -107,13 +107,13 @@ export const locationAirbnbFocus: Record<string, LocationAirbnbFocus> = {
     "Mermaid Beach",
     "Mermaid Beach and Mermaid Waters",
     "Airbnb Cleaners Mermaid Beach & Mermaid Waters | LAP",
-    "Airbnb cleaners for Mermaid Beach and Mermaid Waters short-stay hosts, plus home, bond and office cleaning. Tell LAP about changeover timing and access for a quote.",
+    "Airbnb cleaners for short-stay hosts in Mermaid Beach and Mermaid Waters, plus home, bond and office cleaning. Request a quote from LAP.",
     "Airbnb cleaners in Mermaid Beach and Mermaid Waters",
     "Mermaid Beach and Mermaid Waters",
   ),
   mudgeeraba: locationFocus("Mudgeeraba", "Mudgeeraba", "Airbnb Cleaners Mudgeeraba | Cleaning Services | LAP", mudgeerabaStyleDescription("Mudgeeraba"), "Airbnb cleaning and cleaning services in Mudgeeraba", "Mudgeeraba"),
   "palm-beach": locationFocus("Palm Beach", "Palm Beach", "Airbnb Cleaners Palm Beach | Cleaning Services | LAP", mudgeerabaStyleDescription("Palm Beach"), "Airbnb cleaning and cleaning services in Palm Beach", "Palm Beach"),
-  "varsity-lakes": locationFocus("Varsity Lakes", "Varsity Lakes", "Airbnb Cleaners Varsity Lakes | Cleaning Services | LAP", mudgeerabaStyleDescription("Varsity Lakes"), "Airbnb cleaning and cleaning services in Varsity Lakes", "Varsity Lakes"),
+  "varsity-lakes": locationFocus("Varsity Lakes", "Varsity Lakes", "Airbnb Cleaners Varsity Lakes | Cleaning Services | LAP", "Airbnb cleaning for short-stay hosts in Varsity Lakes, plus home, bond, office and corporate cleaning. Request a quote from LAP.", "Airbnb cleaning and cleaning services in Varsity Lakes", "Varsity Lakes"),
   "hope-island": locationFocus("Hope Island", "Hope Island", "Airbnb Cleaners Hope Island | Cleaning Services | LAP", mudgeerabaStyleDescription("Hope Island"), "Airbnb cleaning and cleaning services in Hope Island", "Hope Island"),
 };
 
