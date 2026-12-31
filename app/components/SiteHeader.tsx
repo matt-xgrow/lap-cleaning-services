@@ -22,7 +22,7 @@ export function SiteHeader() {
     <header className="site-header" id="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="LAP Cleaning Services home">
-          <img src="/_next/image?url=%2Fimages%2Flap-cleaning-services-logo.jpg&w=640&q=75" srcSet="/_next/image?url=%2Fimages%2Flap-cleaning-services-logo.jpg&w=256&q=75 1x, /_next/image?url=%2Fimages%2Flap-cleaning-services-logo.jpg&w=640&q=75 2x" alt="LAP Cleaning Services" width={220} height={120} decoding="async" />
+          <img src="/_next/image?url=%2Fimages%2Flap-cleaning-services-logo.jpg&w=640&q=75" srcSet="/_next/image?url=%2Fimages%2Flap-cleaning-services-logo.jpg&w=256&q=75 1x, /_next/image?url=%2Fimages%2Flap-cleaning-services-logo.jpg&w=640&q=75 2x" alt="LAP Cleaning Services" width={220} height={120} loading="eager" decoding="async" />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           <details className="nav-menu"><summary>Services</summary><div className="nav-panel">{services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMenu}>{service.shortName}<span aria-hidden="true">↗</span></Link>)}<Link href="/services" onClick={closeMenu}><strong>View all cleaning services</strong><span aria-hidden="true">↗</span></Link></div></details><Link href="/locations" onClick={closeMenu}>Areas</Link><Link href="/about" onClick={closeMenu}>About</Link><Link href="/work-with-us" onClick={closeMenu}>Work with us</Link><Link href="/guides" onClick={closeMenu}>Guides</Link><Link href="/contact" onClick={closeMenu}>Contact</Link>
