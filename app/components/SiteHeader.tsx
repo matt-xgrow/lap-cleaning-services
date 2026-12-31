@@ -23,7 +23,7 @@ export function SiteHeader() {
     <header className="site-header" id="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="LAP Cleaning Services home">
-          <Image src="/images/lap-cleaning-services-logo.jpg" alt="LAP Cleaning Services" width={220} height={120} />
+          <Image src="/images/lap-cleaning-services-logo.jpg" alt="LAP Cleaning Services" width={220} height={120} loading="eager" />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           <details className="nav-menu"><summary>Services</summary><div className="nav-panel">{services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`} onClick={closeMenu}>{service.shortName}<span aria-hidden="true">↗</span></Link>)}<Link href="/services" onClick={closeMenu}><strong>View all cleaning services</strong><span aria-hidden="true">↗</span></Link></div></details><Link href="/locations" onClick={closeMenu}>Areas</Link><Link href="/about" onClick={closeMenu}>About</Link><Link href="/work-with-us" onClick={closeMenu}>Work with us</Link><Link href="/guides" onClick={closeMenu}>Guides</Link><Link href="/contact" onClick={closeMenu}>Contact</Link>
